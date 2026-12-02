@@ -261,11 +261,26 @@ ninja.data = [{
           description: "",
           section: "Books",handler: () => {
               window.location.href = "/books/25_letzte_sommer/";
+            },},{id: "books-zwei-sherlock-holmes-geschichten",
+          title: 'Zwei Sherlock Holmes Geschichten',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/zwei_sherlock_holmes_geschichten/";
             },},{id: "books-il-piccolo-principe",
           title: 'Il Piccolo Principe',
           description: "",
           section: "Books",handler: () => {
               window.location.href = "/books/il_piccolo_principe/";
+            },},{id: "books-poor-things",
+          title: 'Poor Things',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/poor_things/";
+            },},{id: "books-die-physiker",
+          title: 'Die Physiker',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/die_physiker/";
             },},{id: "projects-das-a-b-c-der-keyboard-shortcuts",
           title: 'Das A-B-C der Keyboard Shortcuts',
           description: "Wer Tastaturkürzel kennt, spart täglich ein paar Minuten. Hier sind die grundlegenden Shortcuts, die auf jedem Laptop funktionieren.",
