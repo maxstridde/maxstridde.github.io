@@ -11,7 +11,7 @@ date: 2026-06-18
 started: 2026-06-09
 finished: 2026-06-18
 released: 1900
-stars: 3,5
+stars: 3.5 # decimal point not comma
 status: Finished
 social: false
 ---
