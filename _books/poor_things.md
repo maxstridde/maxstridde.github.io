@@ -4,8 +4,8 @@ title: Poor Things
 author: Alasdair Gray
 publisher: Penguin
 cover: poor_things.jpg
-olid:  # use Open Library ID to fetch cover (if no `cover` is provided)
-categories: Roman 
+olid: # use Open Library ID to fetch cover (if no `cover` is provided)
+categories: Roman
 tags:
 date: 2026-09-24
 started: 2026-09-03

@@ -4,7 +4,7 @@ title: Zwei Sherlock Holmes Geschichten
 author: Arthur Conan Doyle
 publisher: La Spiga Modern Languages
 cover: two_sherlock_holmes_stories.jpg
-olid:  # use Open Library ID to fetch cover (if no `cover` is provided)
+olid: # use Open Library ID to fetch cover (if no `cover` is provided)
 categories: Krimi Kurz
 tags:
 date: 2026-06-18
