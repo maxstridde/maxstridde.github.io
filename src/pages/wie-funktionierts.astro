@@ -1,0 +1,13 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const page = (await getCollection('pages')).find(p => p.id === 'wie-funktionierts');
+const { Content } = await render(page!);
+---
+<Base title="Wie funktionierts?" description="Wie diese Website funktioniert.">
+  <article class="prose">
+    <h1>{page!.data.title}</h1>
+    <Content />
+  </article>
+</Base>

@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostItem from '../../components/PostItem.astro';
+
+export async function getStaticPaths({ paginate }) {
+  const posts = (await getCollection('blog'))
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  // Old-site URL shape: /blog/ then /blog/page/2/ (not Astro's default /blog/2/)
+  return paginate(posts, { pageSize: 10 }).map((p) => ({
+    ...p,
+    params: { page: p.props.page.currentPage === 1 ? undefined : `page/${p.props.page.currentPage}` },
+  }));
+}
+
+const { page } = Astro.props;
+const pageUrl = (n: number) => (n === 1 ? '/blog/' : `/blog/page/${n}/`);
+const prevUrl = page.currentPage > 1 ? pageUrl(page.currentPage - 1) : null;
+const nextUrl = page.currentPage < page.lastPage ? pageUrl(page.currentPage + 1) : null;
+const nums = Array.from({ length: page.lastPage }, (_, i) => i + 1);
+---
+<Base title="Blog" description="Blog von Max Stridde — Erasmus in Mailand, Mathematik, Technik und mehr.">
+  <h1 class="page-title">Blog</h1>
+  <ul class="post-list" data-pagefind-ignore>
+    {page.data.map((post, i) => <PostItem post={post} eager={i === 0} />)}
+  </ul>
+  <nav class="pagination" aria-label="Seiten">
+    {prevUrl ? <a href={prevUrl} class="arrow" aria-label="Neuere Artikel">‹</a> : <span class="arrow disabled" aria-hidden="true">‹</span>}
+    {nums.map(n => (
+      n === page.currentPage
+        ? <span class="page-num active" aria-current="page">{n}</span>
+        : <a href={pageUrl(n)} class="page-num">{n}</a>
+    ))}
+    {nextUrl ? <a href={nextUrl} class="arrow" aria-label="Ältere Artikel">›</a> : <span class="arrow disabled" aria-hidden="true">›</span>}
+  </nav>
+</Base>

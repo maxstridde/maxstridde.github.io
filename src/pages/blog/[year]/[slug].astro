@@ -1,0 +1,41 @@
+---
+import fs from 'node:fs';
+import { getCollection, render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import PostMeta from '../../../components/PostMeta.astro';
+import LatestPosts from '../../../components/LatestPosts.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map(post => ({
+    params: {
+      year: post.data.date.getFullYear().toString(),
+      slug: post.id,
+    },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const ogImage = fs.existsSync(`public/og/${post.id}.jpg`)
+  ? new URL(`/og/${post.id}.jpg`, 'https://maxstridde.de').href
+  : undefined;
+const searchImage = post.data.thumbnail
+  ? (await getImage({ src: post.data.thumbnail, width: 400 })).src
+  : undefined;
+---
+<Base title={post.data.title} description={post.data.description} ogImage={ogImage} searchImage={searchImage}>
+  {post.data.math && <link slot="head" rel="stylesheet" href="/katex/katex.min.css" />}
+  {post.data.redirect && <meta slot="head" http-equiv="refresh" content={`0;url=${post.data.redirect}`} />}
+  <article class="prose">
+    <h1>{post.data.title}</h1>
+    <PostMeta post={post} />
+    {post.data.redirect && (
+      <p>Dieser Artikel ist als Projekt veröffentlicht. <a href={post.data.redirect}>Weiter zum Projekt →</a></p>
+    )}
+    <Content />
+  </article>
+  {!post.data.redirect && <LatestPosts excludeId={post.id} />}
+</Base>

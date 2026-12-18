@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import BookCard from '../../components/BookCard.astro';
+import { getSortedBooks } from '../../lib/books';
+
+const books = await getSortedBooks();
+
+// Group by reading year, newest first; books without a date land in "Weitere"
+const groups = new Map<string, typeof books>();
+for (const book of books) {
+  const d = book.data.finished ?? book.data.date;
+  const key = d ? d.getFullYear().toString() : 'Weitere';
+  if (!groups.has(key)) groups.set(key, []);
+  groups.get(key)!.push(book);
+}
+---
+<Base title="Bücher" description="Lesetagebuch von Max Stridde — Rezensionen mit Sternebewertung.">
+  <h1 class="page-title">Bücher</h1>
+  <blockquote>
+    <p>Bücher sind ein Tor zur Welt.</p>
+    <p>~ Dr. Roland Bernecker, ehemaliger Generalsekretär der Deutschen UNESCO-Kommission</p>
+  </blockquote>
+  {[...groups.entries()].map(([year, yearBooks]) => (
+    <section>
+      <h2 class="year-heading">{year}</h2>
+      <div class="card-grid" data-pagefind-ignore>
+        {yearBooks.map(book => <BookCard book={book} />)}
+      </div>
+    </section>
+  ))}
+</Base>

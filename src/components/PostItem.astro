@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import PostMeta from './PostMeta.astro';
+import Icon from './Icon.astro';
+import { postUrl, isExternal } from '../lib/posts';
+
+// eager: first item of a list, its thumbnail is the largest paint on phones
+interface Props { post: CollectionEntry<'blog'>; eager?: boolean; }
+const { post, eager } = Astro.props;
+const url = postUrl(post);
+// Outbound entries open in a new tab and get an icon after the title
+const ext = isExternal(url) ? { target: '_blank', rel: 'noopener' } : {};
+---
+<li>
+  <div class="post-item">
+    <div class="post-item-body">
+      <a href={url} class="post-title-link" {...ext}><h2>{post.data.title}{ext.target && <><Icon name="external" /><span class="sr-only"> (externe Seite, öffnet in neuem Tab)</span></>}</h2></a>
+      {post.data.description && <p>{post.data.description}</p>}
+      <PostMeta post={post} />
+    </div>
+    {post.data.thumbnail && (
+      /* Second link to the same target: hidden from keyboard/screen readers, the title link is the accessible one.
+         aria-label only satisfies linters (Astro audit) that ignore aria-hidden */
+      <a href={url} class="post-thumb-link" tabindex="-1" aria-hidden="true" aria-label={post.data.title} {...ext}>
+        <Image src={post.data.thumbnail} alt="" width={380} sizes="(max-width: 640px) 100vw, 180px" class="post-thumb" loading={eager ? 'eager' : 'lazy'} />
+      </a>
+    )}
+  </div>
+</li>

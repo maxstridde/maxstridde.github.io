@@ -1,0 +1,178 @@
+---
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+// Preloaded so text doesn't reflow when the web fonts swap in (layout shift)
+import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import groteskUrl from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import Icon from '../components/Icon.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  searchImage?: string;
+  canonical?: string;
+}
+const { title, description, ogImage, searchImage, canonical } = Astro.props;
+const siteUrl = 'https://maxstridde.de';
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, siteUrl).href;
+// Site-wide fallback preview (same generic image as the old blog)
+const ogImageUrl = ogImage ?? new URL('/og/default.jpg', siteUrl).href;
+// Pagefind search thumbnail: the page's real preview image (blog thumbnail,
+// book cover, project thumbnail), falling back to a generic icon. Root-relative
+// so it resolves against the serving origin (localhost or prod).
+const searchThumb = searchImage ?? '/og/placeholder.svg';
+
+const links = [
+  { href: '/blog/', label: 'Blog' },
+  { href: '/books/', label: 'Bücher' },
+  { href: '/projects/', label: 'Projekte' },
+  { href: '/wie-funktionierts/', label: 'Wie funktionierts?' },
+];
+const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' : undefined);
+const cv = 'https://www.linkedin.com/in/max-stridde/';
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/favicon.ico" />
+  {[interUrl, groteskUrl].map(u => <link rel="preload" as="font" type="font/woff2" href={u} crossorigin />)}
+  <title>{title} · Max Stridde</title>
+  {description && <meta name="description" content={description} />}
+  <link rel="canonical" href={canonicalUrl} />
+  <meta property="og:title" content={`${title} · Max Stridde`} />
+  {description && <meta property="og:description" content={description} />}
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:site_name" content="Max Stridde" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:image" content={ogImageUrl} />
+  {/* Pagefind search thumbnail (real preview image or generic icon) */}
+  <meta data-pagefind-meta="image[content]" content={searchThumb} hidden />
+  <meta data-pagefind-meta="image_alt[content]" content={title} hidden />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="Max Stridde" href="/feed.xml" />
+  <slot name="head" />
+  <script is:inline>
+    // Avoid FOUC: apply saved theme before paint
+    const t = localStorage.getItem('theme');
+    if (t) document.documentElement.dataset.theme = t;
+  </script>
+</head>
+<body>
+  <a href="#inhalt" class="skip-link">Zum Inhalt springen</a>
+  <nav aria-label="Hauptnavigation">
+    <div class="nav-inner">
+      <a href="/" class="site-name">Max Stridde</a>
+      <div class="nav-links">
+        {links.map(l => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+        <a href={cv} target="_blank" rel="noopener">CV</a>
+      </div>
+      <div class="nav-actions">
+        <a href="/suche/" class="nav-icon" aria-label="Suche"><Icon name="search" /></a>
+        <button id="theme-toggle" aria-label="Farbschema wechseln"><Icon name="contrast" /></button>
+        <details class="nav-menu">
+          <summary aria-label="Menü"><Icon name="menu" /></summary>
+          <div class="nav-dropdown">
+            <a href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>Über mich</a>
+            {links.map(l => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+            <a href={cv} target="_blank" rel="noopener">CV</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </nav>
+  <main id="inhalt">
+    <slot />
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="/impressum/">Impressum</a>
+        <a href="/datenschutz/">Datenschutz</a>
+        <a href="/cookies/">Cookies</a>
+        <a href="/feed.xml">RSS</a>
+      </div>
+      <div class="footer-social">
+        <a href="mailto:maxstridde@uni-bonn.de" aria-label="E-Mail"><Icon name="mail" /></a>
+        <a href={cv} target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+      </div>
+    </div>
+  </footer>
+  <dialog id="img-zoom"><img alt="" /></dialog>
+  <script is:inline>
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const root = document.documentElement;
+      const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      root.dataset.theme = dark ? 'light' : 'dark';
+      localStorage.setItem('theme', root.dataset.theme);
+    });
+
+    // Mobile menu: close on outside click or Escape (native <details> doesn't)
+    const menu = document.querySelector('.nav-menu');
+    document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') menu.open = false;
+      // Cmd/Ctrl+K opens the search
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); location.href = '/suche/'; }
+    });
+
+    // Image zoom: native <dialog>, article images only (detail pages)
+    const zoomDialog = document.getElementById('img-zoom');
+    const zoomImg = zoomDialog.querySelector('img');
+    let zoomList = [], zoomIdx = 0;
+    const zoomTo = (i) => {
+      zoomIdx = (i + zoomList.length) % zoomList.length;
+      const img = zoomList[zoomIdx];
+      // largest srcset candidate if present, else src
+      const srcset = img.getAttribute('srcset');
+      zoomImg.src = srcset ? srcset.split(',').pop().trim().split(' ')[0] : img.src;
+      zoomImg.alt = img.alt;
+    };
+    document.addEventListener('click', (e) => {
+      const img = e.target.closest('article img');
+      if (img && !zoomDialog.open) {
+        zoomList = [...document.querySelectorAll('article img')];
+        zoomTo(zoomList.indexOf(img));
+        zoomDialog.showModal();
+      } else if (zoomDialog.open) {
+        zoomDialog.close();
+      }
+    });
+    // Arrow keys step through the page's images while zoomed
+    zoomDialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') zoomTo(zoomIdx + 1);
+      if (e.key === 'ArrowLeft') zoomTo(zoomIdx - 1);
+    });
+
+    // Tabs (Windows/Mac switcher): markup lives in markdown content, ARIA roles added here
+    const selectTab = (group, i) => {
+      group.querySelectorAll('.tab-btns button').forEach((b, j) => {
+        b.classList.toggle('active', j === i);
+        b.setAttribute('aria-selected', j === i);
+        b.tabIndex = j === i ? 0 : -1;
+      });
+      group.querySelectorAll('.tab-panel').forEach((p, j) => p.classList.toggle('active', j === i));
+    };
+    document.querySelectorAll('.tabs').forEach((group) => {
+      const btns = [...group.querySelectorAll('.tab-btns button')];
+      group.querySelector('.tab-btns').setAttribute('role', 'tablist');
+      btns.forEach((b) => b.setAttribute('role', 'tab'));
+      group.querySelectorAll('.tab-panel').forEach((p) => p.setAttribute('role', 'tabpanel'));
+      selectTab(group, btns.findIndex((b) => b.classList.contains('active')));
+      btns.forEach((b, i) => {
+        b.addEventListener('click', () => selectTab(group, i));
+        b.addEventListener('keydown', (e) => {
+          const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+          if (!d) return;
+          const n = (i + d + btns.length) % btns.length;
+          selectTab(group, n);
+          btns[n].focus();
+        });
+      });
+    });
+  </script>
+</body>
+</html>

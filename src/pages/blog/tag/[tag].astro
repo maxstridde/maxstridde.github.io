@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import PostItem from '../../../components/PostItem.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  const tags = [...new Set(posts.flatMap(p => p.data.tags))];
+  return tags.map(tag => ({
+    params: { tag },
+    props: { posts: posts.filter(p => p.data.tags.includes(tag)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()) },
+  }));
+}
+
+const { tag } = Astro.params;
+const { posts } = Astro.props;
+---
+<Base title={`Tag: ${tag}`} description={`Blogartikel mit dem Tag ${tag}`}>
+  <p class="label"><a href="/blog/">Blog</a> / Tag</p>
+  <h1 class="page-title">#{tag}</h1>
+  <ul class="post-list" data-pagefind-ignore>
+    {posts.map((post, i) => <PostItem post={post} eager={i === 0} />)}
+  </ul>
+</Base>

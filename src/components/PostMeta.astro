@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { readTime, longDate } from '../lib/posts';
+
+interface Props { post: CollectionEntry<'blog'>; }
+const { post } = Astro.props;
+---
+<div class="post-meta">
+  <span><time datetime={post.data.date.toISOString()}>{longDate(post.data.date)}</time> · {readTime(post)} min Lesezeit</span>
+  <span class="tags">
+    {post.data.tags.map(tag => (
+      <a href={`/blog/tag/${tag}/`} class="tag"><Icon name="hash" />{tag}</a>
+    ))}
+  </span>
+</div>

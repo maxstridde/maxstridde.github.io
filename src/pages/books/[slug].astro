@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const books = await getCollection('books');
+  return books.map(book => ({ params: { slug: book.id }, props: { book } }));
+}
+
+const { book } = Astro.props;
+const { Content } = await render(book);
+const searchImage = book.data.cover
+  ? (await getImage({ src: book.data.cover, width: 400 })).src
+  : undefined;
+---
+<Base title={book.data.title} description={book.data.author ? `${book.data.title} von ${book.data.author}` : undefined} searchImage={searchImage}>
+  <article class="prose">
+    <div class="book-header">
+      {book.data.cover && (
+        <Image src={book.data.cover} alt={book.data.title} width={400} sizes="200px" class="book-cover-detail" />
+      )}
+      <div>
+        <h1>{book.data.title}</h1>
+        {book.data.author && <p class="author">von {book.data.author}</p>}
+        {(book.data.publisher || book.data.released) && <p>{[book.data.publisher, book.data.released].filter(Boolean).join(', ')}</p>}
+        {book.data.stars && (
+          <p class="stars">
+            {'★'.repeat(Math.floor(book.data.stars))}{book.data.stars % 1 >= 0.5 && <span class="star-half">★</span>} ({book.data.stars}/5)
+          </p>
+        )}
+        {book.data.started && <p>Gelesen: {book.data.started.toLocaleDateString('de-DE')} – {book.data.finished?.toLocaleDateString('de-DE') ?? 'laufend'}</p>}
+        {book.data.categories.length > 0 && (
+          <div class="post-meta">{book.data.categories.map(c => <span class="tag">{c}</span>)}</div>
+        )}
+      </div>
+    </div>
+    <Content />
+  </article>
+</Base>

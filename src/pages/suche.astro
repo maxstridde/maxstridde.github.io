@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Suche" description="Durchsuche alle Artikel, Bücher und Seiten.">
+  <link slot="head" rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <style is:global>
+    /* Bigger search preview thumbnails than the Default UI's ~96px cap */
+    #search .pagefind-ui__result-thumb {
+      width: min(35%, 200px);
+      max-width: 200px;
+    }
+  </style>
+  <div class="prose">
+    <h1>Suche</h1>
+    <div id="search"></div>
+  </div>
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      new PagefindUI({ element: '#search', showSubResults: true, autofocus: true });
+    });
+  </script>
+</Base>

@@ -1,0 +1,31 @@
+---
+import fs from 'node:fs';
+import { getCollection, render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import LatestPosts from '../../components/LatestPosts.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map(p => ({ params: { slug: p.id }, props: { project: p } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const ogImage = fs.existsSync(`public/og/${project.id}.jpg`)
+  ? new URL(`/og/${project.id}.jpg`, 'https://maxstridde.de').href
+  : undefined;
+const searchImage = project.data.thumbnail
+  ? (await getImage({ src: project.data.thumbnail, width: 400 })).src
+  : undefined;
+---
+<Base title={project.data.title} description={project.data.description} ogImage={ogImage} searchImage={searchImage}>
+  {project.data.redirect && <meta slot="head" http-equiv="refresh" content={`0;url=${project.data.redirect}`} />}
+  <article class="prose">
+    <h1>{project.data.title}</h1>
+    {project.data.description && <p class="lead">{project.data.description}</p>}
+    {project.data.redirect && <p><a href={project.data.redirect}>Weiter zum Projekt →</a></p>}
+    <Content />
+  </article>
+  <LatestPosts />
+</Base>

@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { isExternal } from '../../lib/posts';
+
+const projects = (await getCollection('projects'))
+  .sort((a, b) => (a.data.importance ?? 99) - (b.data.importance ?? 99));
+---
+<Base title="Projekte" description="Projekte von Max Stridde.">
+  <h1 class="page-title">Projekte</h1>
+  <ul class="project-grid" data-pagefind-ignore>
+    {projects.map(p => {
+      const url = p.data.redirect ?? `/projects/${p.id}/`;
+      const ext = isExternal(url);
+      return (
+      <li>
+        <a href={url} class="project-card" {...(ext ? { target: '_blank', rel: 'noopener' } : {})}>
+          {p.data.thumbnail && <Image src={p.data.thumbnail} alt="" width={640} sizes="(max-width: 640px) 100vw, 420px" class="project-thumb" />}
+          <h2>{p.data.title}{ext && <><Icon name="external" /><span class="sr-only"> (externe Seite, öffnet in neuem Tab)</span></>}</h2>
+          {p.data.description && <p>{p.data.description}</p>}
+        </a>
+      </li>
+    );})}
+  </ul>
+</Base>

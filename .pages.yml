@@ -1,0 +1,84 @@
+
+# Pages CMS (https://pagescms.org) — edit content on GitHub via a friendly UI.
+# Note: media.output is relative because Astro optimizes markdown images only
+# with relative paths; all three collections sit at src/content/<name>/, so
+# ../../assets/img resolves correctly from every entry.
+media:
+  input: src/assets/img
+  output: ../../assets/img
+  categories: [image]
+
+content:
+  - name: blog
+    label: Blog
+    type: collection
+    path: src/content/blog
+    filename:
+      template: "{primary}.md"
+      field: create
+    view:
+      fields: [title, date, tags]
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Titel, type: string, required: true }
+      - { name: date, label: Datum, type: date, required: true }
+      - { name: description, label: Beschreibung, type: text }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: categories, label: Kategorien, type: string, list: true }
+      - { name: thumbnail, label: Vorschaubild, type: image }
+      - { name: math, label: Mathe (KaTeX), type: boolean }
+      - { name: og_title, label: OG-Titel (Überschreibung fürs Vorschaubild), type: string }
+      - { name: body, label: Inhalt, type: rich-text }
+
+  - name: books
+    label: Bücher
+    type: collection
+    path: src/content/books
+    filename:
+      template: "{primary}.md"
+      field: create
+    view:
+      fields: [title, author, finished, stars]
+      default:
+        sort: finished
+        order: desc
+    fields:
+      - { name: title, label: Titel, type: string, required: true }
+      - { name: author, label: Autor:in, type: string }
+      - { name: cover, label: Cover, type: image }
+      - { name: started, label: Begonnen, type: date }
+      - { name: finished, label: Beendet, type: date }
+      - { name: released, label: Erscheinungsjahr, type: number }
+      - { name: stars, label: Sterne (0-5), type: number }
+      - { name: status, label: Status, type: string }
+      - { name: categories, label: Kategorien, type: string, list: true }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: publisher, label: Verlag, type: string }
+      - { name: body, label: Rezension, type: rich-text }
+
+  - name: projects
+    label: Projekte
+    type: collection
+    path: src/content/projects
+    filename:
+      template: "{primary}.md"
+      field: create
+    fields:
+      - { name: title, label: Titel, type: string, required: true }
+      - { name: description, label: Beschreibung, type: text }
+      - { name: thumbnail, label: Vorschaubild, type: image }
+      - { name: date, label: Datum, type: date }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: categories, label: Kategorien, type: string, list: true }
+      - { name: body, label: Inhalt, type: rich-text }
+
+  - name: pages
+    label: Seiten (Impressum etc.)
+    type: collection
+    path: src/content/pages
+    fields:
+      - { name: title, label: Titel, type: string, required: true }
+      - { name: body, label: Inhalt, type: rich-text }

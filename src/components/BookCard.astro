@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+// compact: small thumbnail (homepage list) instead of a full-width grid cover
+interface Props { book: CollectionEntry<'books'>; compact?: boolean; }
+const { book, compact } = Astro.props;
+const { title, author, cover, stars, finished } = book.data;
+---
+<a href={`/books/${book.id}/`} class="book-card">
+  {cover && (
+    <Image src={cover} alt={title} width={compact ? 128 : 320} sizes={compact ? '64px' : '(max-width: 640px) 45vw, 200px'} class="book-cover" />
+  )}
+  <div class="book-info">
+    <strong>{title}</strong>
+    {author && <span class="author">{author}</span>}
+    {stars && (
+      <span class="stars">
+        {'★'.repeat(Math.floor(stars))}{stars % 1 >= 0.5 && <span class="star-half">★</span>}
+      </span>
+    )}
+    {finished && <span class="date">{finished.toLocaleDateString('de-DE', { month: 'short', year: 'numeric' })}</span>}
+  </div>
+</a>

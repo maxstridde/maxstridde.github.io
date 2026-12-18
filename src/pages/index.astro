@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PostItem from '../components/PostItem.astro';
+import BookCard from '../components/BookCard.astro';
+import { getSortedBooks } from '../lib/books';
+import profilePic from '../assets/img/profile_picture_max_stridde.jpg';
+
+const latest = (await getCollection('blog'))
+  .filter(p => !p.data.redirect)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const latestBooks = (await getSortedBooks()).slice(0, 4);
+---
+<Base title="Über mich" description="Mathematiker. Sportler. Teamplayer. Erasmusstudent in Mailand.">
+  <div class="about-header">
+    <h1>Max Stridde</h1>
+    <p class="subtitle">Mathematiker. Sportler. Teamplayer.</p>
+  </div>
+  <div class="about-body prose">
+    <figure class="about-portrait">
+      <Image src={profilePic} alt="Max Stridde" width={560} sizes="(max-width: 640px) 40vw, 280px" loading="eager" />
+      <figcaption>Bonn, Deutschland</figcaption>
+      <div class="social-links">
+        <a href="mailto:maxstridde@uni-bonn.de" aria-label="E-Mail"><Icon name="mail" /></a>
+        <a href="https://www.linkedin.com/in/max-stridde/" target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+      </div>
+    </figure>
+    <h2>Persönlich</h2>
+    <p>Mein ganzer Name ist Alexander Maximilian Stridde. Du kannst mich einfach Max nennen. Ich interessiere mich für:</p>
+    <ul>
+      <li>Sport</li>
+      <li>Musik</li>
+      <li>Wissenschaft</li>
+      <li>Kochen und Backen</li>
+      <li>Texte, Bilder und Videos</li>
+    </ul>
+    <h2>Akademisches</h2>
+    <p>Ich studiere Mathematik an der <a href="https://www.uni-bonn.de">Universität Bonn</a>. Im Sommersemester 2026 verbringe ich ein halbes Jahr mit Erasmus an der <a href="https://www.unimi.it/en">Università degli Studi di Milano</a> in Italien. Auf diesem Blog berichte ich unter anderem, wie meine <a href="/blog/2026/Hallo-Mailand/">ersten Tage in Italien</a> vergangen sind.</p>
+  </div>
+  <div class="section-head">
+    <h2>Aktuelle Artikel</h2>
+    <a href="/blog/">Alle Artikel →</a>
+  </div>
+  <ul class="post-list" data-pagefind-ignore>
+    {latest.map((post, i) => <PostItem post={post} eager={i === 0} />)}
+  </ul>
+
+  <div class="section-head">
+    <h2>Zuletzt gelesen</h2>
+    <a href="/books/">Alle Bücher →</a>
+  </div>
+  <div class="home-books-list" data-pagefind-ignore>
+    {latestBooks.map(book => <BookCard book={book} compact />)}
+  </div>
+</Base>
