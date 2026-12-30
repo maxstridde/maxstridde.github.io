@@ -23,7 +23,7 @@ Pushing to `main` deploys via `.github/workflows/deploy.yml`.
 - **Light and dark mode**: follows the system, the toggle in the nav overrides it and is remembered.
 - **Image zoom**: click any image in an article to open it large; `←` / `→` step through the page's images, click or `Esc` closes.
 - **Social previews**: every page gets Open Graph tags. A page uses `public/og/<file name>.jpg` if it exists, otherwise `public/og/default.jpg`. The images are generated with `tools/og/` (see `tools/og/NOTES.md`).
-- **No external requests**: fonts (Space Grotesk, Inter) and KaTeX are self-hosted.
+- **No external requests**: fonts (Space Grotesk, Inter, Newsreader) and KaTeX are self-hosted.
 - Sitemap, `robots.txt`, a 404 page, skip link and visible keyboard focus.
 
 ## Where content lives
@@ -114,6 +114,29 @@ tables, blockquotes, footnotes, code. On top of that:
   _Ausblick aus dem Zug_
   ```
 
+- **Poems**: a fenced block with the language `poem`. A blank line starts a new
+  stanza; an italic-only paragraph right after it becomes the caption.
+
+  ````md
+  ```poem
+  Sein Blick ist vom Vorübergehn der Stäbe
+  so müd geworden, daß er nichts mehr hält.
+  ```
+
+  _Rainer Maria Rilke_
+  ````
+
+- **Key figures**: `big-numbers`, one figure per line. Everything up to the first
+  space is the number, the rest is the label. Four look best (2×2).
+
+  ````md
+  ```big-numbers
+  24 Zugfahrten
+  15min Durchschnittliche Verspätung
+  ```
+  ````
+
+- **Highlight**: `<mark>important</mark>` (`==important==` is not supported).
 - **Galleries**: several images in the same paragraph (no blank line between
   them) are laid out as a grid.
 - **Math**: with `math: true` in the front matter, `$a^2 + b^2$` renders inline
@@ -147,6 +170,7 @@ tables, blockquotes, footnotes, code. On top of that:
 src/layouts/Base.astro   page shell: head/meta, nav, footer, all client-side JS
 src/styles/global.css    the whole design; colours and fonts are tokens at the top
 src/components/          PostItem, PostMeta, LatestPosts, Icon
+src/lib/blocks.mjs       poem and big-numbers blocks (check: node tools/check-blocks.mjs)
 src/lib/posts.ts         post URL, read time, date formatting
 src/content.config.ts    front matter schemas
 astro.config.mjs         Markdown pipeline (KaTeX, heading demotion, Shiki)

@@ -10,6 +10,10 @@ math: true
 
 ---
 
+![Der Waschraum im Wohnheim](../../assets/img/wäsche/wäscheraum.jpeg)
+
+*Der Waschraum im Wohnheim*
+
 Im Waschraum meines Studentenwohnheim Martinitt in Mailand gibt es Waschmaschinen vom Anbieter **Airwallet**. In deren App wurden mir die Boost-Abos vorgeschlagen:
 
 > "**Was ist Boost?** Boost ist ein zusätzliches Abonnement, das Ihr Wäschewaschen günstiger macht."

@@ -7,6 +7,10 @@ categories: [blogging]
 thumbnail: ../../assets/img/erste-tage/unterwegs.jpeg
 ---
 
+![Mit dem Leihrad in Mailand](../../assets/img/erste-tage/unterwegs.jpeg)
+
+*Mit dem Leihrad in Mailand*
+
 Mailand ist groß \[Citation needed (\*1)\]. Also benötigt es Verkehrsmittel, um von A nach B zu gelangen. In diesem Blogpost möchte ich eine Rangliste der besten Verkehrsmittel für Mailand erstellen. Meine exklusiven Kaufempfehlungen und Preisleistungssieger verrate ich euch gerne, natürlich nur hier auf [maxstridde.de](https://www.maxstridde.de/). Ich bitte zu beachten, dass die vorgestellten Alternativen keine sich gegenseitig ausschließenden Wahlmöglichkeiten sind. Der größte Nutzen kann womöglich durch die Kombination der hier vorgestellten Angebote erzielt werden.
 
 _Es kann sich bei hier angegebenen Links um Affiliate-Links handeln. Die Kosten bleiben für dich unverändert, ich verdiene daran immerhin ein wenig. Vor allem verdienen jedoch der beziehungsweise die großen Internetkonzern(e) prächtig und der Einzelhandel leidet.\(\*2)_

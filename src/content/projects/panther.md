@@ -6,13 +6,18 @@ categories: [Texte]
 importance: 1
 ---
 
+![Der Panther im Käfig](../../assets/img/prosa/panther.jpg)
+
+
+*Der Panther im Käfig*
+
 **Prolog**: Der Panther von Rainer Maria Rilke begleitet und berührt mich auf ganz besondere Weise. Obwohl das Gedicht über 100 Jahre alt ist, scheint es mir aktueller denn je. Eines Tages, als mein innerer Scroller, der ständig auf das Handy starrt und durch Kurzvideos „scrollt“, zu lange Besitz von mir ergriff, kam mir eine Idee. Mein innerer Dichter, der dem Scroller gegensätzliche Anteil, fand sich von den Worten des Panthers verstanden. Diese Entdeckung war mein Anlass zu versuchen, den Panther in unsere heutige Zeit umzudichten.
 
 ## DER PANTHER
 
 **_Im Jardin des Plantes, Paris_**
 
-```txt
+```poem
 Sein Blick ist vom Vorübergehn der Stäbe
 so müd geworden, daß er nichts mehr hält.
 Ihm ist, als ob es tausend Stäbe gäbe
