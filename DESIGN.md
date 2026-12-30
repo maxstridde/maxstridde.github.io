@@ -50,7 +50,8 @@ search, small codebase) under a generic surface:
 | Mobile list thumbnails cropped to 3:2, project thumbnails 4:3 | Mixed portrait/landscape images made the phone list jumpy and very long. Desktop list thumbnails stay uncropped. |
 | Article images: `max-height: 85vh; object-fit: contain` | Caps portrait photos. An earlier `width: auto` version looked the same but caused layout shift (CLS 0.16) because the box had no size until the image loaded. |
 | Caption = italic-only paragraph after an image | Works with plain Markdown and Pages CMS, no custom syntax. Ceiling: an intentional italic sentence after an image also shrinks; a remark plugin emitting `<figure>` would be the upgrade. |
-| No `hyphens: auto` | Tried it; German auto-hyphenation produced ugly breaks on phones. `overflow-wrap: break-word` only prevents overflow. |
+| Poems: own serif (Newsreader), block centred, lines left-aligned | The one exception to "nothing is centered". Centring each line would destroy the shared left edge the eye returns to. |
+| Article text justified with `hyphens: auto`; poems excluded | Max's call. Without hyphenation, justified German text gets wide gaps. An earlier try at auto-hyphenation broke words badly on phones, so `hyphenate-limit-chars: 6 3 3` now rules out short words and two-letter stubs. The lead stays left-aligned: too short to justify well. |
 | Hyphens in titles stay (" - ") | Max's call: the typographic dash reads as AI-written; the hyphen is normal on the web. |
 | Books: fixed-height text block, covers bottom-aligned | Covers have different ratios; aligning their bottom edges gives each row a baseline. Titles clamp to two lines, authors to one. |
 | `stars: 6` renders six stars and "(6/5)" | Deliberate (Siddhartha). The star count is never clamped. |

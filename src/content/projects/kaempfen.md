@@ -6,6 +6,8 @@ categories: [Texte]
 importance: 1
 ---
 
+![Herz aus Boxhandschuhen](../../assets/img/prosa/kaempfen.jpg)
+
 Füreinander, gegeneinander und manchmal mit sich selbst. **Kämpfen** heißt, in den Ring zu steigen und ein Argument auszutragen. Wer ist stärker, schneller, besser? Jede Beziehung muss diese Gedanken aushalten, denn sie sind allzu menschlich. Besonders der Streit mit Menschen, die einem nahestehen, tut weh.
 
 Sein Gegenüber zu verletzen, das macht einen selber traurig, spätestens nachdem man etwas Gemeines ausgesprochen oder getan hat. Um Streit aus dem Weg zu gehen, lautet mein Lösungsvorschlag: das Kämpfen üben. Nicht gegeneinander im Wortgefecht, sondern miteinander auf der Matte, beim Kampfsport.

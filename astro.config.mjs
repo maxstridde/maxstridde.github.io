@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import { remarkBlocks } from './src/lib/blocks.mjs';
 
 // Posts written with "# Heading" would render several <h1> next to the page title:
 // if a document uses h1, shift all its headings down one level. Legal pages carry
@@ -23,7 +24,7 @@ export default defineConfig({
     layout: 'constrained',
   },
   markdown: {
-    remarkPlugins: [remarkMath],
+    remarkPlugins: [remarkMath, remarkBlocks],
     rehypePlugins: [rehypeKatex, demoteHeadings],
     shikiConfig: {
       themes: { light: 'github-light', dark: 'github-dark' },

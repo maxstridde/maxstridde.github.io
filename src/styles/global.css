@@ -13,6 +13,7 @@
 
   --font-head: 'Space Grotesk Variable', system-ui, sans-serif;
   --font-body: 'Inter Variable', system-ui, -apple-system, sans-serif;
+  --font-poem: 'Newsreader Variable', Georgia, serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --shell: 56rem;   /* nav, footer, grids */
   --measure: 42rem; /* running text */
@@ -198,6 +199,15 @@ article.prose { font-size: 1.0625rem; line-height: 1.7; }
 
 p { margin: 0.85em 0; }
 .prose { overflow-wrap: break-word; }
+/* Running text in articles: justified and hyphenated (needs <html lang>). Direct children only, so
+   poems, tables and headings stay out; :where() keeps centred captions winning. */
+:where(article.prose, article .tab-panel) > :where(p, ul, ol, blockquote) {
+  text-align: justify;
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 3; /* allows "auf-", "ver-", but no two-letter stubs */
+  -webkit-hyphenate-limit-before: 3; /* Safari */
+  -webkit-hyphenate-limit-after: 3;
+}
 .prose ul, .prose ol { padding-left: 1.25rem; }
 .prose li { margin: 0.25em 0; }
 .prose li::marker { color: var(--text-muted); }
@@ -211,6 +221,7 @@ blockquote {
 }
 
 code {
+  hyphens: none; /* an inserted hyphen would read as part of the command */
   font-family: var(--font-mono);
   font-size: 0.86em;
   background: var(--surface);
@@ -238,14 +249,32 @@ th { font-family: var(--font-head); border-bottom: 2px solid var(--text); }
 
 /* Article images: never taller than the viewport (portrait phone photos) */
 /* ponytail: box keeps its attribute-derived width (no layout shift while loading); the
-   picture is fitted inside it, so a capped portrait photo has empty click area to its right */
-article img { max-height: 85vh; object-fit: contain; object-position: left; cursor: zoom-in; }
+   picture is fitted inside it, so a capped portrait photo has empty click area on both sides */
+article img { max-height: 85vh; object-fit: contain; cursor: zoom-in; }
 
 /* Caption convention in the markdown: an italic-only paragraph right after an image.
    ponytail: :only-child ignores text nodes, so "*x* more text" after an image would
    also shrink — switch to <figure> via a remark plugin if that ever bites. */
-article p:has(> img) { margin: 1.75rem 0 0; }
-article p:has(> img) + p:has(> em:only-child) { margin: 0.5rem 0 1.75rem; font-size: 0.85rem; color: var(--text-muted); }
+article p:has(> img) { margin: 1.75rem 0 0; text-align: center; }
+article p:has(> img) + p:has(> em:only-child) { margin: 0.5rem 0 1.75rem; font-size: 0.85rem; color: var(--text-muted); text-align: center; }
+
+/* ```poem: the block is centred on its longest line, the lines stay left-aligned.
+   Wrapped lines hang-indent so they don't read as a new verse. */
+.poem { width: fit-content; max-width: 100%; margin: 2.5rem auto; font-family: var(--font-poem); font-size: 1.25rem; line-height: 1.55; }
+.poem p { margin: 0 0 1.4em; }
+.poem p:last-child { margin-bottom: 0; }
+.poem span { display: block; padding-left: 1.5em; text-indent: -1.5em; }
+/* Same caption convention as images: italic-only paragraph right after */
+.poem:has(+ p > em:only-child) { margin-bottom: 0; }
+.poem + p:has(> em:only-child) { margin: 1.25rem 0 2.5rem; font-size: 0.85rem; color: var(--text-muted); text-align: center; }
+
+/* ```big-numbers: 2×2 key figures, ink rule on top like .section-head */
+.big-numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin: 2.5rem 0; }
+.big-numbers > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; border-top: 2px solid var(--text); padding-top: 0.9rem; }
+.big-numbers dd { margin: 0; font-family: var(--font-head); font-weight: 700; font-size: clamp(2.5rem, 1.4rem + 5vw, 4.25rem); line-height: 1; letter-spacing: -0.04em; color: var(--accent); }
+.big-numbers dt { margin-top: 0.5rem; font-size: 0.95rem; line-height: 1.4; color: var(--text-muted); }
+
+mark { background: color-mix(in srgb, var(--accent) 18%, transparent); color: inherit; padding: 0.05em 0.2em; }
 
 /* Inline image gallery: consecutive images in same paragraph → grid */
 article p:has(> img + img) {
@@ -442,7 +471,7 @@ footer { border-top: 1px solid var(--border); color: var(--text-muted); font-siz
 .footer-social { display: flex; margin-right: -0.7rem; }
 
 /* Lead paragraph */
-.lead { font-size: 1.2rem; line-height: 1.5; color: var(--text-muted); margin: 0 0 2rem; }
+.lead { text-align: start; hyphens: manual; font-size: 1.2rem; line-height: 1.5; color: var(--text-muted); margin: 0 0 2rem; }
 
 /* Image zoom dialog */
 #img-zoom { outline: none; border: none; padding: 0; background: transparent; max-width: 95vw; max-height: 95vh; }
@@ -471,6 +500,8 @@ footer { border-top: 1px solid var(--border); color: var(--text-muted); font-siz
   .nav-menu { display: block; }
   .card-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 1.5rem 1rem; }
   /* Image on top as a uniform banner */
+  .big-numbers { gap: 1.75rem 1.25rem; }
+  .poem { font-size: 1.125rem; }
   .post-item { flex-direction: column-reverse; gap: 1rem; }
   .post-thumb-link { width: 100%; }
   .post-thumb { aspect-ratio: 3 / 2; object-fit: cover; }
