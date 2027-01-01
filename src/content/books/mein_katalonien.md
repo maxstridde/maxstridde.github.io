@@ -1,7 +1,7 @@
 ---
 title: Mein Katalonien
 author: George Orwell
-cover: ../../assets/img/mein-katalonien.webp
+cover: ../../assets/img/books/mein-katalonien.webp
 started: 2026-10-01
 finished: 2026-10-22
 released: 1938
